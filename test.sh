@@ -40,14 +40,13 @@ KOTLIN_FILES=(
     "templates/TestTemplate.kt"
 )
 
-# Add all day main.kt and test files that exist
+# Add all Kotlin files of every day, tests included
 for i in {1..25}; do
-    if [ -f "day$i/main.kt" ]; then
-        KOTLIN_FILES+=("day$i/main.kt")
-    fi
-    if [ -f "day$i/TestDay$i.kt" ]; then
-        KOTLIN_FILES+=("day$i/TestDay$i.kt")
-    fi
+    for f in "day$i"/*.kt; do
+        if [ -f "$f" ]; then
+            KOTLIN_FILES+=("$f")
+        fi
+    done
 done
 
 # Check if there's anything to compile

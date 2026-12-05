@@ -12,6 +12,7 @@ package aoc2026
  * Example:
  *
  * class TestDay1 : DayTest() {
+ * ```
  *     override fun test() {
  *         // Test part 1 with example input
  *         testPart1(1, "42")
@@ -24,46 +25,43 @@ package aoc2026
  *         val day = Day1()
  *         assertEquals("expected", day.part1(customInput))
  *     }
+ * ```
  * }
  */
 interface DayTest {
-    fun test()
+  fun test()
 
-    fun assert(assertion: Boolean, errorMessage: String): Unit {
-        if (assertion == false) {
-            throw AssertionError(errorMessage)
-        }
+  fun assert(assertion: Boolean, errorMessage: String): Unit {
+    if (assertion == false) {
+      throw AssertionError(errorMessage)
     }
+  }
 
-    /**
-     * Helper to test part 1 with expected result.
-     */
-    fun testPart1(dayNumber: Int, expected: String) {
-        val input = FileReader.readLines(dayNumber, useExample = true)
-        val dayClass = Class.forName("aoc2026.Day$dayNumber")
-        val dayInstance = dayClass.getDeclaredConstructor().newInstance() as aoc2026.Day
+  /** Helper to test part 1 with expected result. */
+  fun testPart1(dayNumber: Int, expected: String, suffix: String = "example") {
+    val input = FileReader.readLines(dayNumber, suffix)
+    val dayClass = Class.forName("aoc2026.Day$dayNumber")
+    val dayInstance = dayClass.getDeclaredConstructor().newInstance() as aoc2026.Day
 
-        val result = dayInstance.part1(input)
-        this.assert(
-                result == expected,
-                "Day $dayNumber, Part 1 failed. Expected: $expected, Got: $result"
-        )
-        println("✓ Day $dayNumber, Part 1 passed")
-    }
+    val result = dayInstance.part1(input)
+    this.assert(
+            result == expected,
+            "Day $dayNumber, Part 1 failed. Expected: $expected, Got: $result"
+    )
+    println("✓ Day $dayNumber, Part 1 passed")
+  }
 
-    /**
-     * Helper to test part 2 with expected result.
-     */
-    fun testPart2(dayNumber: Int, expected: String) {
-        val input = FileReader.readLines(dayNumber, useExample = true)
-        val dayClass = Class.forName("aoc2026.Day$dayNumber")
-        val dayInstance = dayClass.getDeclaredConstructor().newInstance() as aoc2026.Day
+  /** Helper to test part 2 with expected result. */
+  fun testPart2(dayNumber: Int, expected: String, suffix: String = "example") {
+    val input = FileReader.readLines(dayNumber, suffix)
+    val dayClass = Class.forName("aoc2026.Day$dayNumber")
+    val dayInstance = dayClass.getDeclaredConstructor().newInstance() as aoc2026.Day
 
-        val result = dayInstance.part2(input)
-        this.assert(
-                result == expected,
-                "Day $dayNumber, Part 2 failed. Expected: $expected, Got: $result"
-        )
-        println("✓ Day $dayNumber, Part 2 passed")
-    }
+    val result = dayInstance.part2(input)
+    this.assert(
+            result == expected,
+            "Day $dayNumber, Part 2 failed. Expected: $expected, Got: $result"
+    )
+    println("✓ Day $dayNumber, Part 2 passed")
+  }
 }

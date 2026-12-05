@@ -28,4 +28,4 @@ replay_pid*
 
 # Input files
 day*/input.txt
-day*/input.example.txt
+day*/input.*.txt

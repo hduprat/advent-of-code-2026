@@ -45,8 +45,6 @@ Creates `day2/` with:
 ./run.sh 1              # Runs both parts of day 1
 ./run.sh 1 1            # Runs only part 1 of day 1
 ./run.sh 1 2            # Runs only part 2 of day 1
-./run.sh 1 --example    # Runs with example input
-./run.sh 1 1 --example  # Runs part 1 with example input
 ```
 
 ### Running tests (TDD)

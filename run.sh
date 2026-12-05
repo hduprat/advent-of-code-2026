@@ -7,47 +7,27 @@ RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 # Advent of Code 2026 Runner Script
-# Usage: ./run.sh <day> [part] [--example]
+# Usage: ./run.sh <day> [part]
 #   day      : Day number (1-25)
 #   part     : Optional. 1 for part 1 only, 2 for part 2 only.
-#   --example : Optional. Use input.example.txt instead of input.txt.
 #
 # Examples:
-#   ./run.sh 1              # Runs both parts of day 1 with main input
-#   ./run.sh 1 1            # Runs only part 1 of day 1 with main input
-#   ./run.sh 1 --example    # Runs both parts of day 1 with example input
-#   ./run.sh 1 1 --example  # Runs only part 1 of day 1 with example input
+#   ./run.sh 1              # Runs both parts of day 1
+#   ./run.sh 1 1            # Runs only part 1 of day 1
 
 set -e
 
 # Check if arguments are provided
 if [ $# -lt 1 ]; then
-    echo -e "${RED}Usage: $0 <day> [part] [--example]${NC}"
+    echo -e "${RED}Usage: $0 <day> [part]${NC}"
     echo "  day      : Day number (1-25)"
     echo "  part     : Optional. 1 for part 1 only, 2 for part 2 only."
-    echo "  --example : Optional. Use input.example.txt instead of input.txt."
     exit 1
 fi
 
 # Parse arguments
-DAY=""
-PART=""
-EXAMPLE=false
-
-for arg in "$@"; do
-    case "$arg" in
-        --example)
-            EXAMPLE=true
-            ;;
-        *)
-            if [ -z "$DAY" ]; then
-                DAY="$arg"
-            elif [ -z "$PART" ]; then
-                PART="$arg"
-            fi
-            ;;
-    esac
-done
+DAY="$1"
+PART="$2"
 
 # Check if day is valid
 if ! [[ "$DAY" =~ ^[0-9]+$ ]] || [ "$DAY" -lt 1 ] || [ "$DAY" -gt 25 ]; then
@@ -73,11 +53,13 @@ KOTLIN_FILES=(
     "runners/runner.kt"
 )
 
-# Add all day main.kt files that exist
+# Add all Kotlin files of every day, except tests
 for i in {1..25}; do
-    if [ -f "day$i/main.kt" ]; then
-        KOTLIN_FILES+=("day$i/main.kt")
-    fi
+    for f in "day$i"/*.kt; do
+        if [ -f "$f" ] && [[ "$(basename "$f")" != TestDay*.kt ]]; then
+            KOTLIN_FILES+=("$f")
+        fi
+    done
 done
 
 # Check if there's anything to compile
@@ -93,9 +75,6 @@ kotlinc -d aoc.jar "${KOTLIN_FILES[@]}" -include-runtime
 JAVA_ARGS=("$DAY")
 if [ -n "$PART" ]; then
     JAVA_ARGS+=("$PART")
-fi
-if [ "$EXAMPLE" = true ]; then
-    JAVA_ARGS+=("--example")
 fi
 
 echo -e "${CYAN}Running Day $DAY...${NC}"
