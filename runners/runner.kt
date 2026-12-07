@@ -17,7 +17,7 @@ package aoc2026
  */
 fun main(args: Array<String>) {
   if (args.isEmpty()) {
-    println("${Colors.CYAN}Usage: runner <day> [part] [--example]${Colors.NC}")
+    println("${Colors.CYAN}Usage: runner <day> [part]${Colors.NC}")
     println("  day       : Day number (1-25)")
     println("  part      : Optional. 1 for part 1 only, 2 for part 2 only.")
     println()
